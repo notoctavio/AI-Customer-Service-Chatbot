@@ -165,33 +165,33 @@ Try these sample users to test the flight lookup functionality:
 ### System Design
 
 ```
-                                            ┌─────────────────────────────────────────────────────────────┐
-                                            │                          User Input                         │
-                                            └──────────────────────────────┬──────────────────────────────┘
-                                                                           │
-                                                                           ▼
-                                            ┌─────────────────────────────────────────────────────────────┐
-                                            │                       Internal Chain                        │
-                                            │  ┌──────────────────────────────────────────────────────┐   │
-                                            │  │  Knowledge Base Getter (Mixtral 8x22B)               │   │
-                                            │  │  • Extracts user info from conversation              │   │
-                                            │  │  • Updates running state with Pydantic validation    │   │
-                                            │  └───────────────────────────┬──────────────────────────┘   │
-                                            │                              │                              │
-                                            │                              ▼                              │
-                                            │  ┌──────────────────────────────────────────────────────┐   │
-                                            │  │  Database Getter                                     │   │
-                                            │  │  • Constructs query key from knowledge base          │   │
-                                            │  │  • Retrieves flight info from simulated DB           │   │
-                                            │  └───────────────────────────┬──────────────────────────────│
-                                            └──────────────────────────────┼──────────────────────────────┘
-                                                                           │
-                                                                           ▼
-                                            ┌─────────────────────────────────────────────────────────────┐
-                                            │                   External Chain                            │
-                                            │  • Generates natural language response (Llama 3.3 70B)      │
-                                            │  • Streams tokens to user interface                         │
-                                            └─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                          User Input                         │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                       Internal Chain                        │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │  Knowledge Base Getter (Mixtral 8x22B)               │   │
+│  │  • Extracts user info from conversation              │   │
+│  │  • Updates running state with Pydantic validation    │   │
+│  └───────────────────────────┬──────────────────────────┘   │
+│                              │                              │
+│                              ▼                              │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │  Database Getter                                     │   │
+│  │  • Constructs query key from knowledge base          │   │
+│  │  • Retrieves flight info from simulated DB           │   │
+│  └───────────────────────────┬──────────────────────────────│
+└──────────────────────────────┼──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   External Chain                            │
+│  • Generates natural language response (Llama 3.3 70B)      │
+│  • Streams tokens to user interface                         │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### Key Components
